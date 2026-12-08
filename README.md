@@ -154,20 +154,6 @@ flowchart TD
 
 ---
 
-<details>
-<summary><b>📊 GitHub snapshot</b></summary>
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=priyansh-m-patel&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&count_private=true" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=priyansh-m-patel&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Top languages" />
-
-</div>
-
-</details>
-
----
-
 ## 🧭 Engineering Philosophy
 
 > *"Hardware is where software meets physics, and timing is everything."*
