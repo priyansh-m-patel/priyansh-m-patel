@@ -146,7 +146,6 @@ flowchart TD
 
 - 🔬 Deepening **out-of-order microarchitecture** and verification against the C++ ISS
 - 📐 Exploring the open-source **OpenLane** ASIC flow alongside the commercial tool flow
-- 🌐 Exploring VLSI hackathons and contests (Tiny Tapeout, Hack@DAC, VLSID 2027)
 - 🤝 Looking for **RTL Design / ASIC Intern** roles
 
 ---
