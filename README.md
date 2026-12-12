@@ -50,18 +50,19 @@ I enjoy building digital systems from the ground up: turning Boolean logic into 
 <tr>
 <td width="62%" valign="top">
 
-### 🧠 Out-of-Order Execution Engine
-**4-issue superscalar · RV32I · Tomasulo-based · SystemVerilog**
+### Superscalar Out-of-Order RISC-V Core
 
-A from-scratch out-of-order core, verified against a C++ instruction-set simulator used as the golden reference.
+**4-wide superscalar · RV32 integer and multiply subset · Tomasulo-style scheduling · SystemVerilog**
 
-- **Register renaming** with RAT + physical register file
-- **Reservation stations** for dynamic scheduling
-- **Reorder buffer** for in-order commit
-- **CDB arbitration** across 4 issue lanes
-- **Golden-model verification** against a C++ ISS
+I designed and verified a seven-stage RISC-V core that fetches and dispatches up to four instructions per cycle, issues ready instructions out of order, and retires up to four in program order.
 
-[**→ View repository**](https://github.com/priyansh-m-patel?tab=repositories) <!-- TODO: replace with the exact repo link -->
+- **Register renaming** with a register alias table and tags from a 64-entry reorder buffer.
+- **Dynamic scheduling** across separate integer, multiply, and memory reservation stations.
+- **Result broadcast** over a four-lane common data bus, with round-robin arbitration in reduced-lane configurations.
+- **Memory ordering** through a load/store queue with store-to-load forwarding and stores committed at retirement.
+- **Verification** against a C++ golden instruction-set simulator. Across 300 seeded simulations, 57,600 retired instructions matched the reference, along with the final register and memory state.
+
+[→ View repository](https://github.com/priyansh-m-patel/superscalar_ooo_core)
 
 </td>
 <td width="38%" valign="top">
@@ -69,16 +70,12 @@ A from-scratch out-of-order core, verified against a C++ instruction-set simulat
 ```mermaid
 flowchart TD
   A[Fetch] --> B[Decode]
-  B --> C[Rename<br/>RAT / PRF]
-  C --> D[Dispatch]
-  D --> E[Reservation<br/>Stations]
-  E --> F[Execute]
-  F --> G{{CDB}}
-  G --> E
-  G --> H[ROB]
-  H --> I[Commit]
+  B --> C["Rename & Dispatch<br/>RAT / ROB tags"]
+  C --> D[Reservation Stations]
+  D --> E[Execute]
+  E --> F[CDB Arbitration]
+  F --> G["ROB & Retirement"]
 ```
-
 </td>
 </tr>
 </table>
